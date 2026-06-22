@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="原状ナビ">
+  <rect width="64" height="64" rx="14" fill="#1e3a5f"/>
+  <path d="M32 8 C22 8, 14 16, 14 26 C14 36, 26 46, 32 56 C38 46, 50 36, 50 26 C50 16, 42 8, 32 8 Z" fill="#ffffff"/>
+  <circle cx="32" cy="26" r="12" fill="#1e3a5f"/>
+  <rect x="24" y="18" width="7" height="7" rx="1" fill="#ffffff"/>
+  <rect x="33" y="18" width="7" height="7" rx="1" fill="#ffffff"/>
+  <rect x="24" y="27" width="7" height="7" rx="1" fill="#ffffff"/>
+  <rect x="33" y="27" width="7" height="7" rx="1" fill="#f59e0b"/>
+</svg>

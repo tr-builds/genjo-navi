@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" role="img" aria-label="原状ナビ genjo-navi.jp">
+  <g>
+    <path d="M24 2 C15 2, 8 9, 8 18 C8 27, 18 36, 24 46 C30 36, 40 27, 40 18 C40 9, 33 2, 24 2 Z" fill="#1e3a5f"/>
+    <circle cx="24" cy="18" r="10" fill="#ffffff"/>
+    <rect x="17" y="11" width="6" height="6" rx="1" fill="#1e3a5f"/>
+    <rect x="25" y="11" width="6" height="6" rx="1" fill="#1e3a5f"/>
+    <rect x="17" y="19" width="6" height="6" rx="1" fill="#1e3a5f"/>
+    <rect x="25" y="19" width="6" height="6" rx="1" fill="#1e3a5f" fill-opacity="0.35"/>
+  </g>
+  <text x="54" y="26" font-family="'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif" font-weight="700" font-size="20" fill="#1e3a5f" letter-spacing="0.02em">原状ナビ</text>
+  <text x="54" y="42" font-family="'Inter',system-ui,sans-serif" font-weight="500" font-size="10" fill="#1e3a5f" fill-opacity="0.6" letter-spacing="0.06em">genjo-navi.jp</text>
+</svg>

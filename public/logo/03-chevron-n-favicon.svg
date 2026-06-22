@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="原状ナビ">
+  <rect width="64" height="64" rx="14" fill="#1e3a5f"/>
+  <g fill="none" stroke-width="7" stroke-linecap="round">
+    <path d="M18 18 L18 46" stroke="#ffffff"/>
+    <path d="M46 18 L46 46" stroke="#ffffff"/>
+    <path d="M21 18 L43 46" stroke="#f59e0b"/>
+  </g>
+</svg>

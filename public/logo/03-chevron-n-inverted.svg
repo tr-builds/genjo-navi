@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" role="img" aria-label="原状ナビ genjo-navi.jp">
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M9 10 L9 40" stroke="#ffffff"/>
+    <path d="M39 10 L39 40" stroke="#ffffff"/>
+    <path d="M12 10 L36 40" stroke="#f59e0b"/>
+  </g>
+  <text x="54" y="26" font-family="'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif" font-weight="700" font-size="20" fill="#ffffff" letter-spacing="0.02em">原状ナビ</text>
+  <text x="54" y="42" font-family="'Inter',system-ui,sans-serif" font-weight="500" font-size="10" fill="#ffffff" fill-opacity="0.7" letter-spacing="0.06em">genjo-navi.jp</text>
+</svg>

@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   Tailwind Theme — Design Tokens for genjo-navi.jp
+   shadcn/ui のセマンティック変数を基盤に、ブランド・状態・タイポグラフィ
+   を上乗せする二層構成。値は :root / .dark で切り替え、@theme inline が
+   Tailwind のユーティリティ（bg-*, text-*, font-*, leading-* 等）に接続する。
+   ========================================================================== */
+
+@theme inline {
+  /* ---------- Color: shadcn semantic (base-nova) ---------- */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* ---------- Color: brand aliases (CTA / hero 等で明示的に使う) ---------- */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-foreground: var(--brand-accent-foreground);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-cta-hover: var(--cta-hover);
+
+  /* ---------- Color: status (比較メディアの信号色) ---------- */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+
+  /* ---------- Color: sidebar (shadcn) ---------- */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* ---------- Color: chart (比較グラフ用、brand / accent を起点) ---------- */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* ---------- Typography: font families ---------- */
+  --font-sans: var(--font-noto-sans-jp), var(--font-inter), ui-sans-serif,
+    system-ui, "Hiragino Sans", "ヒラギノ角ゴシック", "Yu Gothic UI",
+    "Meiryo", sans-serif;
+  --font-heading: var(--font-noto-sans-jp), var(--font-inter), sans-serif;
+  --font-en: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---------- Typography: line-heights ----------
+     本文1.8／見出し1.4 をセマンティックに命名し `leading-body`/`leading-heading` で利用 */
+  --leading-body: 1.8;
+  --leading-heading: 1.4;
+  --leading-tight-ja: 1.5;
+
+  /* ---------- Typography: text-size × line-height（本文は1.8を既定に） ---------- */
+  --text-xs--line-height: 1.6;
+  --text-sm--line-height: 1.75;
+  --text-base--line-height: 1.8;
+  --text-lg--line-height: 1.75;
+  --text-xl--line-height: 1.6;
+  --text-2xl--line-height: 1.4;
+  --text-3xl--line-height: 1.3;
+  --text-4xl--line-height: 1.2;
+  --text-5xl--line-height: 1.15;
+
+  /* ---------- Radius: rounded-xl をカードの既定に合わせて最適化 ----------
+     --radius を基底に shadcn 規則で sm/md/lg/xl/2xl を算出 */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* ---------- Spacing: セクション間 py の意味づけ（SP→PC） ----------
+     使用例: <section className="py-section">... */
+  --spacing-section-sp: 3rem; /* py-12 相当 */
+  --spacing-section-pc: 4rem; /* py-16 相当 */
+
+  /* ---------- Shadow: カード用のソフト影（ネイビー寄せ） ---------- */
+  --shadow-card:
+    0 1px 2px 0 rgb(15 23 42 / 0.04),
+    0 4px 12px -2px rgb(15 23 42 / 0.06);
+  --shadow-card-hover:
+    0 2px 4px 0 rgb(15 23 42 / 0.06),
+    0 12px 24px -6px rgb(15 23 42 / 0.1);
+}
+
+/* ==========================================================================
+   :root — light mode raw values
+   ブランドコンセプト: 信頼感 × 親しみやすさ × モダン
+   ========================================================================== */
+:root {
+  /* surface */
+  --background: #fafafa; /* ほぼ白 */
+  --foreground: #0a0a0a; /* ほぼ黒 */
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+
+  /* shadcn core — primary = ネイビー */
+  --primary: #1e3a5f;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #1e3a5f;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+
+  /* accent = 暖色オレンジ（CTA 等で使用） */
+  --accent: #f59e0b;
+  --accent-foreground: #0a0a0a;
+
+  /* brand aliases（CTA/hero の明示的利用を想定） */
+  --brand: #1e3a5f;
+  --brand-foreground: #ffffff;
+  --brand-accent: #f59e0b;
+  --brand-accent-foreground: #0a0a0a;
+
+  /* CTA — メイン CTA ボタン専用の濃いオレンジ */
+  --cta: #d85a30;
+  --cta-foreground: #ffffff;
+  --cta-hover: #993c1d;
+
+  /* status */
+  --success: #10b981;
+  --success-foreground: #ffffff;
+  --warning: #f59e0b;
+  --warning-foreground: #0a0a0a;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --info: #1e3a5f;
+  --info-foreground: #ffffff;
+
+  /* form borders / focus ring */
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #1e3a5f;
+
+  /* chart — ネイビー→オレンジの差分が読めるパレット */
+  --chart-1: #1e3a5f;
+  --chart-2: #f59e0b;
+  --chart-3: #10b981;
+  --chart-4: #64748b;
+  --chart-5: #cbd5e1;
+
+  /* sidebar */
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #1e3a5f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #1e3a5f;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #1e3a5f;
+
+  /* radius — rounded-xl（= 1.4×radius ≈ 14.7px）をカード既定に */
+  --radius: 0.65625rem; /* 10.5px */
+}
+
+/* ==========================================================================
+   .dark — dark mode overrides（将来対応。現時点では LP 白基調）
+   ========================================================================== */
+.dark {
+  --background: #0b1220;
+  --foreground: #f8fafc;
+  --card: #111a2c;
+  --card-foreground: #f8fafc;
+  --popover: #111a2c;
+  --popover-foreground: #f8fafc;
+
+  --primary: #3b6aa8;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+
+  --accent: #fbbf24;
+  --accent-foreground: #0f172a;
+
+  --brand: #3b6aa8;
+  --brand-foreground: #ffffff;
+  --brand-accent: #fbbf24;
+  --brand-accent-foreground: #0f172a;
+
+  --cta: #e2693d;
+  --cta-foreground: #0f172a;
+  --cta-hover: #b04a25;
+
+  --success: #34d399;
+  --success-foreground: #0f172a;
+  --warning: #fbbf24;
+  --warning-foreground: #0f172a;
+  --destructive: #f87171;
+  --destructive-foreground: #0f172a;
+  --info: #3b6aa8;
+  --info-foreground: #ffffff;
+
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: #3b6aa8;
+
+  --chart-1: #3b6aa8;
+  --chart-2: #fbbf24;
+  --chart-3: #34d399;
+  --chart-4: #94a3b8;
+  --chart-5: #64748b;
+
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #3b6aa8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: #3b6aa8;
+}
+
+/* ==========================================================================
+   Base layer — 日本語の読みやすさを最優先
+   - palt: プロポーショナルメトリクスで和文を自然に詰める
+   - body line-height: 1.8（本文）
+   - h1-h6 line-height: 1.4（見出し）／font-bold を既定に
+   ========================================================================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "palt";
+    line-height: var(--leading-body);
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: var(--leading-heading);
+    letter-spacing: -0.01em;
+  }
+  /* 数字は Inter を優先（tabular 指定も行うと表比較で桁が揃う） */
+  .font-en,
+  [data-num] {
+    font-family: var(--font-en);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+}
